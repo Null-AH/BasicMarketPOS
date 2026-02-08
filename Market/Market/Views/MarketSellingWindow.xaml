@@ -1,0 +1,59 @@
+﻿<UserControl x:Class="Market.Views.MarketSellingWindow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" 
+             d:DesignHeight="400" d:DesignWidth="300">
+    
+    <Grid FlowDirection="RightToLeft">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+            <DataGrid Grid.Row="0" 
+                  ItemsSource="{Binding CartItems}" 
+                  SelectedItem="{Binding SelectedCartItem}"
+                  Style="{StaticResource DataGridStyle}"
+                  AutoGenerateColumns="False" 
+                  IsReadOnly="True"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal">
+                <DataGrid.Columns>
+                <DataGridTextColumn Width="*" Header="أسم المنتج" Binding="{Binding Name}" />
+                    <DataGridTextColumn Header="الكمية" Binding="{Binding StockQuantity}" Width="60"/>
+                    <DataGridTextColumn Header="المجموع" Binding="{Binding Price}" Width="60"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <Border Grid.Row="1" 
+                Background="#eee" Padding="10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel>
+                        <TextBlock Text="السعر الكلي:" FontSize="10" Foreground="#555"/>
+                        <TextBlock Text="{Binding TotalPrice}" FontSize="16" FontWeight="Bold" Foreground="#2196F3"/>
+                    </StackPanel>
+
+                <Button Grid.Column="1" Content="إتمام الشراء"
+                        Command="{Binding CheckoutCommand}"
+                        Width="100"
+                        Background="#2196F3" 
+                        Foreground="White" 
+                        FontWeight="Bold"
+                        Height="45"
+                        Cursor="Hand">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="8"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </Grid>
+            </Border>
+    </Grid>
+</UserControl>
